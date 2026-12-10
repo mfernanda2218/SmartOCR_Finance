@@ -24,9 +24,9 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from smart_ocr_finance.utils.config import Settings
-from src.models.database import Base
-from src.models.extraction_record import ExtractionRecord
+from smartocr.utils.config import Settings
+from smartocr.models.database import Base
+from smartocr.models.extraction_record import ExtractionRecord
 
 
 @pytest.fixture

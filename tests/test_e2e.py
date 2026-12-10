@@ -12,10 +12,10 @@ from unittest.mock import MagicMock, patch
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from src.models.database import Base
-from src.models.extraction_record import ExtractionRecord
-from src.repositories.extraction_repository import ExtractionRepository
-from src.api.routes import get_db
+from smartocr.models.database import Base
+from smartocr.models.extraction_record import ExtractionRecord
+from smartocr.repositories.extraction_repository import ExtractionRepository
+from smartocr.api.routes import get_db
 
 
 @pytest.fixture(scope="function")
@@ -35,7 +35,7 @@ def test_db():
 @pytest.fixture
 def mock_ocr_service():
     """Mock do serviço OCR para evitar dependência de EasyOCR nos testes."""
-    with patch("smart_ocr_finance.services.ocr_service.OCREngine") as mock_engine:
+    with patch("smartocr.services.ocr_service.OCREngine") as mock_engine:
         mock_instance = MagicMock()
         mock_engine.return_value = mock_instance
         mock_instance.extract_text.return_value = [

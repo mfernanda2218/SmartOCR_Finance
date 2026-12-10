@@ -1,12 +1,19 @@
+import os
 from logging.config import fileConfig
 from sqlalchemy import engine_from_config, pool
 from alembic import context
 
 # Importa os modelos para que o Alembic descubra as tabelas
-from src.models.database import Base
-import src.models.extraction_record  # noqa: F401
+from smartocr.models.database import Base
+import smartocr.models.extraction_record  # noqa: F401
 
 config = context.config
+
+# Permite sobrescrever a URL do banco via variável de ambiente DATABASE_URL
+# (ex.: postgresql://... em produção ou testes)
+database_url = os.environ.get("DATABASE_URL")
+if database_url:
+    config.set_main_option("sqlalchemy.url", database_url)
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 

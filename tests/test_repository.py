@@ -4,9 +4,9 @@ from datetime import datetime, timedelta
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from src.models.database import Base
-from src.models.extraction_record import ExtractionRecord
-from src.repositories.extraction_repository import ExtractionRepository
+from smartocr.models.database import Base
+from smartocr.models.extraction_record import ExtractionRecord
+from smartocr.repositories.extraction_repository import ExtractionRepository
 
 # Banco em memória para testes (sem tocar no SQLite de desenvolvimento)
 TEST_DATABASE_URL = "sqlite://"

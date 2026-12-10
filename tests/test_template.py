@@ -14,7 +14,7 @@ import cv2
 import asyncio
 
 # Importe os módulos que você vai testar
-# from src.seu_modulo import SuaClasse
+# from smartocr.seu_modulo import SuaClasse
 
 
 @pytest.mark.skip(reason="Este é um arquivo de template e não deve ser executado como teste")
@@ -81,7 +81,7 @@ class TestIntegracaoComBanco:
     def test_crud_completo(self, test_db):
         """Teste CRUD completo com banco de dados"""
         # Arrange
-        from src.repositories.extraction_repository import ExtractionRepository
+        from smartocr.repositories.extraction_repository import ExtractionRepository
         repo = ExtractionRepository(test_db)
         
         # Create

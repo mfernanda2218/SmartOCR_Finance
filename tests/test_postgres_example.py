@@ -9,8 +9,8 @@ import pytest
 import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from src.models.database import Base
-from src.repositories.extraction_repository import ExtractionRepository
+from smartocr.models.database import Base
+from smartocr.repositories.extraction_repository import ExtractionRepository
 
 
 # Configuração do banco de teste PostgreSQL
@@ -90,7 +90,7 @@ class TestPostgreSQLIntegration:
     def test_conexao_postgresql(self, postgres_session):
         """Testa conexão básica com PostgreSQL"""
         # Arrange
-        from src.models.extraction_record import ExtractionRecord
+        from smartocr.models.extraction_record import ExtractionRecord
         
         # Act
         record = ExtractionRecord(
@@ -245,7 +245,7 @@ class TestPostgreSQLDataTypes:
     def test_json_fields(self, postgres_session):
         """Testa campos JSON do PostgreSQL"""
         # Arrange
-        from src.models.extraction_record import ExtractionRecord
+        from smartocr.models.extraction_record import ExtractionRecord
         import json
         
         # Act
@@ -273,7 +273,7 @@ class TestPostgreSQLDataTypes:
     def test_datetime_fields(self, postgres_session):
         """Testa campos datetime do PostgreSQL"""
         # Arrange
-        from src.models.extraction_record import ExtractionRecord
+        from smartocr.models.extraction_record import ExtractionRecord
         from datetime import datetime, timezone
         
         # Act
@@ -301,7 +301,7 @@ class TestPostgreSQLEdgeCases:
     def test_texto_muito_longo(self, postgres_session):
         """Testa inserção de texto muito longo"""
         # Arrange
-        from src.models.extraction_record import ExtractionRecord
+        from smartocr.models.extraction_record import ExtractionRecord
         
         long_text = "x" * 10000  # 10.000 caracteres
         
@@ -321,7 +321,7 @@ class TestPostgreSQLEdgeCases:
     def test_caracteres_especiais(self, postgres_session):
         """Testa caracteres especiais e unicode"""
         # Arrange
-        from src.models.extraction_record import ExtractionRecord
+        from smartocr.models.extraction_record import ExtractionRecord
         
         special_text = "áéíóú ñ ç ß ø 中文 العربية"
         
@@ -341,7 +341,7 @@ class TestPostgreSQLEdgeCases:
     def test_valores_nulos(self, postgres_session):
         """Testa campos nulos/opcionais"""
         # Arrange
-        from src.models.extraction_record import ExtractionRecord
+        from smartocr.models.extraction_record import ExtractionRecord
         
         # Act
         record = ExtractionRecord(

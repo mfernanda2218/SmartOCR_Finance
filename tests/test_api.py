@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
-from smart_ocr_finance.services.ocr_service import OCRService
+from smartocr.services.ocr_service import OCRService
 import numpy as np
 import cv2
 

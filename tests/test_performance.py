@@ -11,13 +11,13 @@ import numpy as np
 import cv2
 from unittest.mock import MagicMock, patch
 
-from smart_ocr_finance.ocr.engine import OCREngine
-from smart_ocr_finance.services.ocr_service import OCRService
-from src.repositories.extraction_repository import ExtractionRepository
+from smartocr.ocr.engine import OCREngine
+from smartocr.services.ocr_service import OCRService
+from smartocr.repositories.extraction_repository import ExtractionRepository
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from src.models.database import Base
+from smartocr.models.database import Base
 
 
 @pytest.fixture
@@ -42,7 +42,7 @@ def performance_repo(performance_db):
 @pytest.fixture
 def mock_ocr_performance():
     """Mock do OCR para testes de performance."""
-    with patch("smart_ocr_finance.ocr.engine.easyocr.Reader") as mock_reader:
+    with patch("smartocr.ocr.engine.easyocr.Reader") as mock_reader:
         instance = MagicMock()
         mock_reader.return_value = instance
         # Simular tempo de processamento realista
@@ -72,7 +72,7 @@ def test_ocr_performance_acceptable(mock_ocr_performance):
 def test_ocr_service_performance(mock_ocr_performance, performance_db):
     """Valida performance do serviço OCR completo."""
     
-    from src.services.ocr_service import OCRService as SrcOCRService
+    from smartocr.services.ocr_service import OCRService as SrcOCRService
     
     service = SrcOCRService()
     dummy_image = np.zeros((100, 100, 3), dtype=np.uint8)
@@ -206,7 +206,7 @@ def test_api_response_performance():
     """Valida tempo de resposta da API."""
     from fastapi.testclient import TestClient
     from app.main import app
-    from smart_ocr_finance.services.ocr_service import OCRService
+    from smartocr.services.ocr_service import OCRService
     
     # Mock do serviço
     class MockOCRService:

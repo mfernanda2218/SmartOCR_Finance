@@ -1,5 +1,5 @@
 import pytest
-from smart_ocr_finance.validation.validators import DocumentValidator
+from smartocr.validation.validators import DocumentValidator
 
 def test_validate_cpf_valid():
     # CPFs gerados aleatoriamente válidos matematicamente (não reais)

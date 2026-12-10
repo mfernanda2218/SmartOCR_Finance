@@ -1,5 +1,5 @@
 import pytest
-from smart_ocr_finance.parser.document_parser import DocumentParser
+from smartocr.parser.document_parser import DocumentParser
 
 def test_extract_cpfs():
     text = "O cliente portador do CPF 123.456.789-00 realizou a compra."

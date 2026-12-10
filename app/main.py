@@ -2,10 +2,10 @@ from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
-from src.config import settings
-from src.utils.logger import log
-from src.api.routes import router as api_router
-from src.models.database import create_tables
+from smartocr.config import settings
+from smartocr.utils.logger import log
+from smartocr.api.routes import router as api_router
+from smartocr.models.database import create_tables
 
 
 @asynccontextmanager

@@ -2,13 +2,13 @@ import numpy as np
 import pytest
 from unittest.mock import MagicMock, patch
 
-from smart_ocr_finance.config.settings import settings
-from smart_ocr_finance.ocr.engine import OCREngine
+from smartocr.config.settings import settings
+from smartocr.ocr.engine import OCREngine
 
 @pytest.fixture
 def mock_easyocr():
     """Faz o mock da classe easyocr.Reader para evitar downloads de modelos de IA durante os testes unitários."""
-    with patch("smart_ocr_finance.ocr.engine.easyocr.Reader") as mock_reader:
+    with patch("smartocr.ocr.engine.easyocr.Reader") as mock_reader:
         instance = MagicMock()
         mock_reader.return_value = instance
         # Configura o retorno padrão do readtext

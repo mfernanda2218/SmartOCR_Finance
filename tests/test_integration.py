@@ -12,10 +12,10 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from app.main import app
-from src.models.database import Base
-from src.models.extraction_record import ExtractionRecord
-from src.repositories.extraction_repository import ExtractionRepository
-from smart_ocr_finance.services.ocr_service import OCRService
+from smartocr.models.database import Base
+from smartocr.models.extraction_record import ExtractionRecord
+from smartocr.repositories.extraction_repository import ExtractionRepository
+from smartocr.services.ocr_service import OCRService
 
 
 @pytest.fixture(scope="function")
@@ -40,7 +40,7 @@ def integration_repo(integration_db):
 @pytest.fixture
 def mock_ocr_service_integration():
     """Mock do serviço OCR para testes de integração."""
-    with patch("smart_ocr_finance.services.ocr_service.OCREngine") as mock_engine:
+    with patch("smartocr.services.ocr_service.OCREngine") as mock_engine:
         mock_instance = MagicMock()
         mock_engine.return_value = mock_instance
         mock_instance.extract_text.return_value = [
