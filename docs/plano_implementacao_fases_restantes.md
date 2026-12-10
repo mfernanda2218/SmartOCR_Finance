@@ -32,7 +32,7 @@ Este documento apresenta o plano de implementação para as fases restantes do p
 | Fase | Descrição | Prioridade | Complexidade |
 |------|-----------|------------|--------------|
 | **Fase 10** | Interface Web | Alta | Média |
-| **Fase 11** | Docker | Alta | Baixa |
+| ~~**Fase 11**~~ | ~~Docker~~ | ❌ Cancelada | — |
 | **Fase 12** | Testes | Alta | Média |
 | **Fase 13** | YOLO para localização | Média | Alta |
 | **Fase 14** | Treinamento de modelos | Baixa | Alta |
@@ -315,8 +315,8 @@ async def test_full_extraction_flow():
 # tests/test_integration.py
 import pytest
 from sqlalchemy.orm import Session
-from src.models.database import get_db
-from src.services.ocr_service import OCRService
+from smartocr.models.database import get_db
+from smartocr.services.ocr_service import OCRService
 
 def test_ocr_service_with_database():
     """Testa integração do serviço OCR com banco de dados"""
@@ -333,7 +333,7 @@ def test_ocr_service_with_database():
     assert result["raw_text"] is not None
     
     # Assert: validar persistência
-    from src.repositories.extraction_repository import ExtractionRepository
+    from smartocr.repositories.extraction_repository import ExtractionRepository
     repo = ExtractionRepository(db)
     records = repo.get_all()
     assert len(records) > 0
@@ -377,7 +377,7 @@ def clean_database():
 # tests/test_performance.py
 import pytest
 import time
-from src.services.ocr_service import OCRService
+from smartocr.services.ocr_service import OCRService
 
 def test_ocr_performance():
     """Valida que o OCR processa imagem em tempo aceitável"""
@@ -496,7 +496,7 @@ class DocumentDetector:
 ##### 13.3 Integração com Pipeline OCR
 ```python
 # src/services/ocr_service.py (modificado)
-from src.yolo.detector import DocumentDetector
+from smartocr.yolo.detector import DocumentDetector
 
 class OCRService:
     def __init__(self):
@@ -828,25 +828,25 @@ data/training/
 
 ### Problema Identificado
 O projeto atual possui dois namespaces paralelos:
-- `src/smart_ocr_finance/*` - Implementação original do pipeline
+- `src/smartocr/*` - Implementação original do pipeline
 - `src/*` - Nova implementação com API e banco de dados
 
 ### Solução Proposta
 Consolidar tudo em `src/*` e remover o namespace antigo:
 
 #### Passos de Migração
-1. **Mover módulos do `smart_ocr_finance` para `src`**
-   - `smart_ocr_finance/preprocessing/*` → `src/preprocessing/*`
-   - `smart_ocr_finance/ocr/*` → `src/ocr/*`
-   - `smart_ocr_finance/parser/*` → `src/parser/*`
-   - `smart_ocr_finance/validation/*` → `src/validation/*`
-   - `smart_ocr_finance/utils/*` → `src/utils/*`
+1. **Mover módulos do `smartocr` para `src`**
+   - `smartocr/preprocessing/*` → `src/preprocessing/*`
+   - `smartocr/ocr/*` → `src/ocr/*`
+   - `smartocr/parser/*` → `src/parser/*`
+   - `smartocr/validation/*` → `src/validation/*`
+   - `smartocr/utils/*` → `src/utils/*`
 
 2. **Atualizar imports em todo o projeto**
-   - Substituir `from smart_ocr_finance.X import Y` por `from src.X import Y`
+   - Substituir `from smartocr.X import Y` por `from smartocr.X import Y`
 
 3. **Remover diretório antigo**
-   - Deletar `src/smart_ocr_finance/` após migração completa
+   - Deletar `src/smartocr/` após migração completa
 
 4. **Atualizar testes**
    - Ajustar imports nos arquivos de teste

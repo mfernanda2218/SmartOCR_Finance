@@ -181,7 +181,7 @@ python-multipart>=0.0.32
 - `src/preprocessing/processor.py`: 98%
 - `src/ocr/engine.py`: 82%
 - `src/services/ocr_service.py`: 82%
-- `src/smart_ocr_finance/ocr/engine.py`: 82%
+- `src/smartocr/ocr/engine.py`: 82%
 
 #### Áreas para Melhoria
 - `src/api/routes.py`: 61% (precisa de mais testes de integração)
@@ -238,7 +238,7 @@ pip install python-multipart
 
 **Erro: `AttributeError: module has no attribute 'get_db'`**
 - Verificar se o import está correto
-- Usar `from src.api.routes import get_db`
+- Usar `from smartocr.api.routes import get_db`
 
 **Erro: `TypeError: AsyncClient.__init__() got an unexpected keyword argument 'app'`**
 - Usar `AsyncClient(base_url="http://test", transport=httpx.ASGITransport(app=app))`

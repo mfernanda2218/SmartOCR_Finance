@@ -23,7 +23,7 @@ Implementado:
 
 Em evolucao:
 
-- Docker, testes end-to-end e modelos customizados.
+- Testes end-to-end adicionais e modelos customizados.
 
 ## 🧪 Testes
 
@@ -115,24 +115,17 @@ SmartOCR_Finance/
 |-- app/
 |   `-- main.py                    # Ponto de entrada FastAPI
 |-- src/
-|   |-- smart_ocr_finance/         # Pacote principal do pipeline OCR
-|   |   |-- api/                   # Rotas/schemas da API inicial
-|   |   |-- config/                # Settings com pydantic-settings
-|   |   |-- ocr/                   # Engine EasyOCR
-|   |   |-- parser/                # Regex e extracao de campos
-|   |   |-- preprocessing/         # Leitura e tratamento de imagens
-|   |   |-- services/              # Orquestracao do pipeline
-|   |   |-- utils/                 # Logger e configuracoes auxiliares
-|   |   `-- validation/            # Validadores de documentos
-|   |-- api/                       # API com historico em banco
-|   |-- models/                    # Modelos SQLAlchemy
-|   |-- repositories/              # CRUD do historico
-|   |-- services/                  # Servicos com persistencia
-|   |-- preprocessing/             # Modulos de processamento de imagem
-|   |-- ocr/                       # Engine OCR
-|   |-- parser/                    # Parser de campos
-|   |-- utils/                     # Utilitarios e logger
-|   `-- config/                    # Configuracoes centralizadas
+|   `-- smartocr/                   # Pacote unico da aplicacao
+|       |-- api/                    # Rotas/schemas FastAPI (extract + historico)
+|       |-- config/                 # Settings (pydantic-settings)
+|       |-- models/                 # Modelos SQLAlchemy + engine/sessao
+|       |-- ocr/                    # Engine EasyOCR
+|       |-- parser/                 # Regex e extracao de campos
+|       |-- preprocessing/          # Leitura e tratamento de imagens
+|       |-- repositories/           # CRUD do historico
+|       |-- services/               # Orquestracao do pipeline (OCRService)
+|       |-- utils/                  # Logger e configuracoes auxiliares
+|       `-- validation/             # Validadores de documentos
 |-- frontend/                      # Interface web React
 |   |-- src/
 |   |   |-- components/           # Componentes React
@@ -319,7 +312,7 @@ mypy src
 | 8 | API FastAPI | Concluida |
 | 9 | Banco de dados e historico | Concluida |
 | 10 | Interface web | Concluida |
-| 11 | Docker | Pendente |
+| 11 | Docker | Cancelada |
 | 12 | Testes end-to-end | Pendente |
 | 13 | Deteccao com YOLO | Pendente |
 | 14 | Treinamento de modelos | Pendente |

@@ -90,7 +90,7 @@ OCR_LANGUAGE=por
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from src.models.database import Base
+from smartocr.models.database import Base
 
 @pytest.fixture(scope="function")
 def test_db():
@@ -135,7 +135,7 @@ import os
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from src.models.database import Base
+from smartocr.models.database import Base
 
 @pytest.fixture(scope="function")
 def test_db_postgres():
@@ -200,7 +200,7 @@ docker-compose -f docker-compose.test.yml down
 # tests/test_models.py
 import pytest
 from datetime import datetime
-from src.models.extraction_record import ExtractionRecord, DocumentType, ProcessingStatus
+from smartocr.models.extraction_record import ExtractionRecord, DocumentType, ProcessingStatus
 
 def test_extraction_record_creation(test_db):
     """Testa criação de registro de extração"""
@@ -257,7 +257,7 @@ pytest tests/test_models.py -v
 # tests/test_repositories.py
 import pytest
 import json
-from src.repositories.extraction_repository import ExtractionRepository
+from smartocr.repositories.extraction_repository import ExtractionRepository
 
 def test_repository_save(test_db):
     """Testa salvamento de registro"""
@@ -347,12 +347,12 @@ pytest tests/test_repositories.py -v
 import pytest
 import numpy as np
 from unittest.mock import MagicMock, patch
-from src.ocr.engine import OCREngine
+from smartocr.ocr.engine import OCREngine
 
 @pytest.fixture
 def mock_easyocr():
     """Mock do EasyOCR para evitar downloads"""
-    with patch("src.ocr.engine.easyocr.Reader") as mock_reader:
+    with patch("smartocr.ocr.engine.easyocr.Reader") as mock_reader:
         instance = MagicMock()
         mock_reader.return_value = instance
         instance.readtext.return_value = [
@@ -399,7 +399,7 @@ pytest tests/test_ocr_engine.py -v
 ```python
 # tests/test_document_parser.py
 import pytest
-from src.parser.document_parser import DocumentParser
+from smartocr.parser.document_parser import DocumentParser
 
 def test_extract_cpfs():
     """Testa extração de CPFs"""
@@ -463,7 +463,7 @@ pytest tests/test_document_parser.py -v
 ```python
 # tests/test_validators.py
 import pytest
-from src.validation.validators import DocumentValidator
+from smartocr.validation.validators import DocumentValidator
 
 def test_validate_cpf_valid():
     """Testa validação de CPF válido"""
@@ -531,7 +531,7 @@ def test_extract_endpoint_success():
     
     # Mock do serviço OCR
     from unittest.mock import patch
-    with patch("src.services.ocr_service.OCRService") as mock_service:
+    with patch("smartocr.services.ocr_service.OCRService") as mock_service:
         mock_instance = MagicMock()
         mock_service.return_value = mock_instance
         mock_instance.process_image.return_value = {
@@ -582,12 +582,12 @@ import pytest
 import numpy as np
 import cv2
 from unittest.mock import MagicMock, patch
-from src.services.ocr_service import OCRService
+from smartocr.services.ocr_service import OCRService
 
 @pytest.fixture
 def mock_ocr_service():
     """Mock do serviço OCR"""
-    with patch("src.services.ocr_service.OCREngine") as mock_engine:
+    with patch("smartocr.services.ocr_service.OCREngine") as mock_engine:
         instance = MagicMock()
         mock_engine.return_value = instance
         instance.get_full_text.return_value = "CPF: 123.456.789-00\nValor: R$ 100,00"
@@ -612,7 +612,7 @@ def test_ocr_service_process_image(mock_ocr_service, test_db):
     assert "123.456.789-00" in result["cpfs"]
     
     # Validar persistência
-    from src.repositories.extraction_repository import ExtractionRepository
+    from smartocr.repositories.extraction_repository import ExtractionRepository
     repo = ExtractionRepository(test_db)
     records = repo.get_all()
     assert len(records) > 0
@@ -635,8 +635,8 @@ import pytest
 import numpy as np
 import cv2
 from unittest.mock import patch
-from src.services.ocr_service import OCRService
-from src.repositories.extraction_repository import ExtractionRepository
+from smartocr.services.ocr_service import OCRService
+from smartocr.repositories.extraction_repository import ExtractionRepository
 
 def test_complete_ocr_flow(test_db):
     """Testa fluxo completo: upload -> OCR -> persistência -> recuperação"""
@@ -698,7 +698,7 @@ def test_with_real_boleto(test_db):
         image_bytes = f.read()
     
     # Processar
-    from src.services.ocr_service import OCRService
+    from smartocr.services.ocr_service import OCRService
     service = OCRService()
     result = service.process_image(image_bytes, filename="boleto_real.png", db=test_db)
     
@@ -719,7 +719,7 @@ import cv2
 
 def test_ocr_performance_limit(test_db):
     """Valida que OCR processa em tempo aceitável"""
-    from src.services.ocr_service import OCRService
+    from smartocr.services.ocr_service import OCRService
     
     service = OCRService()
     
@@ -809,7 +809,7 @@ def test_b(test_db):
 ```python
 # Use mocks para dependências externas
 def test_with_mock_ocr():
-    with patch("src.ocr.engine.easyocr.Reader") as mock:
+    with patch("smartocr.ocr.engine.easyocr.Reader") as mock:
         mock.return_value = MagicMock()
         # Teste com mock
 
